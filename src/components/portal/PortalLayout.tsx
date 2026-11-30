@@ -66,15 +66,17 @@ export function PortalLayout({ children }: { children: ReactNode }) {
     <div className="flex h-full flex-col">
       {/* Logo */}
       <div className="px-6 pt-7 pb-5">
-        <div className="font-serif text-3xl font-bold leading-none text-white">AWH</div>
-        <div className="mt-1 font-accent text-[10px] uppercase tracking-[0.2em] text-white/40">
+        <Link to="/" className="inline-flex rounded-xl bg-white px-3 py-2" aria-label="American Writers Hub website">
+          <img src="/img/logo.png" alt="American Writers Hub" className="h-9 w-auto" />
+        </Link>
+        <div className="mt-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white/60">
           Client Portal
         </div>
       </div>
 
       {/* Project ID pill */}
       <div className="px-6 pb-6">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-red/60 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-brand-red">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-brand-red px-3 py-1.5 text-[11px] font-semibold tracking-wider text-white">
           <Hash className="h-3 w-3" />
           {sampleClient.projectId}
         </div>
@@ -102,7 +104,7 @@ export function PortalLayout({ children }: { children: ReactNode }) {
                   className={cn(
                     "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "bg-[rgba(139,26,43,0.12)] text-white"
+                      ? "bg-white/10 text-white"
                       : "text-white/50 hover:bg-white/5 hover:text-white/80",
                   )}
                 >
@@ -145,7 +147,7 @@ export function PortalLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-offwhite">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[260px] bg-[#060F26] lg:block">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[260px] border-t-4 border-brand-red bg-navy lg:block">
         {SidebarInner}
       </aside>
 
@@ -165,7 +167,7 @@ export function PortalLayout({ children }: { children: ReactNode }) {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 32 }}
-              className="fixed inset-y-0 left-0 z-50 w-[260px] bg-[#060F26] lg:hidden"
+              className="fixed inset-y-0 left-0 z-50 w-[260px] border-t-4 border-brand-red bg-navy lg:hidden"
             >
               {SidebarInner}
             </motion.aside>
