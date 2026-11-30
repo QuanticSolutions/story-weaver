@@ -19,6 +19,8 @@ export const Route = createFileRoute("/portal/profile")({
 
 function ProfilePage() {
   const sampleClient = useClient();
+  const mgr = sampleClient.assignedManager || "Your Project Manager";
+  const mgrInitials = sampleClient.assignedManager ? sampleClient.assignedManager.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase() : "PM";
   const [editing, setEditing] = useState(false);
   const [pwdOpen, setPwdOpen] = useState(false);
   const [name, setName] = useState(sampleClient.name);
@@ -77,12 +79,11 @@ function ProfilePage() {
           <h3 className="mb-4 font-serif text-xl font-bold text-navy">Project Manager</h3>
           <div className="flex items-start gap-4">
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-navy font-serif text-lg font-bold text-white">
-              SC
+              {mgrInitials}
             </div>
             <div className="flex-1">
-              <div className="font-accent font-bold text-navy">Sarah Collins</div>
+              <div className="font-accent font-bold text-navy">{mgr}</div>
               <div className="text-xs text-navy/50">Project Manager</div>
-              <div className="mt-1 text-sm text-navy/70">sarah.collins@awh.com</div>
               <Button asChild size="sm" className="mt-3 bg-brand-red text-white hover:bg-brand-red-dark">
                 <Link to="/portal/messages">
                   <MessageSquare className="mr-1.5 h-3.5 w-3.5" /> Message

@@ -19,6 +19,8 @@ type Msg = (typeof sampleClient.messages)[number];
 
 function MessagesPage() {
   const sampleClient = useClient();
+  const mgr = sampleClient.assignedManager || "Your Project Manager";
+  const mgrInitials = sampleClient.assignedManager ? sampleClient.assignedManager.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase() : "PM";
   const { sendMessage } = usePortalData();
   const messages = sampleClient.messages;
   const [text, setText] = useState("");
@@ -53,11 +55,11 @@ function MessagesPage() {
           </div>
           <button className="flex w-full items-start gap-3 border-l-4 border-brand-red bg-navy/5 px-4 py-3 text-left">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy font-serif text-sm font-bold text-white">
-              SC
+              {mgrInitials}
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-sm font-semibold text-navy">Sarah Collins</span>
+                <span className="truncate text-sm font-semibold text-navy">{mgr}</span>
                 <span className="h-2 w-2 shrink-0 rounded-full bg-brand-red" />
               </div>
               <div className="text-[11px] text-navy/50">Project Manager</div>
@@ -74,11 +76,11 @@ function MessagesPage() {
           <div className="flex items-center justify-between border-b border-navy/5 px-5 py-3.5">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-navy font-serif text-sm font-bold text-white">
-                SC
+                {mgrInitials}
               </div>
               <div>
                 <div className="flex items-center gap-2 text-sm font-semibold text-navy">
-                  Sarah Collins <span className="h-2 w-2 rounded-full bg-green-500" />
+                  {mgr} <span className="h-2 w-2 rounded-full bg-green-500" />
                 </div>
                 <div className="text-[11px] text-navy/50">Project Manager</div>
               </div>

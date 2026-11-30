@@ -1,10 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  initialLeads,
-  initialProjects,
-  initialChats,
-  initialNotifications,
   type Lead,
   type Project,
   type Chat,
@@ -60,10 +56,10 @@ interface CRMContextValue {
 const CRMContext = createContext<CRMContextValue | undefined>(undefined);
 
 export function CRMProvider({ children }: { children: ReactNode }) {
-  const [leads, setLeads] = useState<Lead[]>(initialLeads);
-  const [projects, setProjects] = useState<Project[]>(initialProjects);
-  const [chats, setChats] = useState<Chat[]>(initialChats);
-  const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [chats, setChats] = useState<Chat[]>([]);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
 
   const now = () => {
     const d = new Date();
@@ -92,7 +88,7 @@ export function CRMProvider({ children }: { children: ReactNode }) {
       ]);
       if (cancelled) return;
 
-      if (leadRows && leadRows.length) {
+      if (leadRows) {
         const mapped: Lead[] = leadRows.map((l: any) => ({
           id: l.id, projectId: l.project_id || "", name: l.name, email: l.email, phone: l.phone,
           source: l.source, serviceInterest: l.service_interest || [],
@@ -104,7 +100,7 @@ export function CRMProvider({ children }: { children: ReactNode }) {
         setLeads(mapped);
       }
 
-      if (projectRows && projectRows.length) {
+      if (projectRows) {
         const mapped: Project[] = projectRows.map((p: any) => ({
           id: p.id, clientName: p.client_name, clientEmail: p.client_email, clientId: p.client_id_text || "",
           bookTitle: p.book_title, genre: p.genre, assignedManager: p.assigned_manager || "",
@@ -120,7 +116,7 @@ export function CRMProvider({ children }: { children: ReactNode }) {
         setProjects(mapped);
       }
 
-      if (notifRows && notifRows.length) {
+      if (notifRows) {
         const mapped: Notification[] = notifRows.map((n: any) => {
           const t = fmtTime(n.created_at);
           return {

@@ -11,10 +11,10 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
 
-  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Lato", "Inter", system-ui, sans-serif;
-  --font-accent: "Montserrat", system-ui, sans-serif;
+  --font-serif: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --font-sans: "Figtree", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-accent: "Figtree", "Segoe UI", Roboto, Arial, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -49,34 +49,34 @@
   --radius: 0.625rem;
 
   /* Brand */
-  --navy: oklch(0.25 0.08 265);
-  --navy-deep: oklch(0.16 0.06 265);
-  --navy-tint: oklch(0.93 0.02 260);
-  --brand-red: oklch(0.42 0.13 22);
-  --brand-red-dark: oklch(0.35 0.13 22);
-  --offwhite: oklch(0.98 0.005 80);
-  --gold: oklch(0.78 0.12 80);
+  --navy: #0a2745;
+  --navy-deep: #061a30;
+  --navy-tint: #e7ebf1;
+  --brand-red: #a3161d;
+  --brand-red-dark: #87121a;
+  --offwhite: #f6f7f9;
+  --gold: #a3161d;
 
   /* Semantic */
   --background: oklch(1 0 0);
-  --foreground: oklch(0.16 0.06 265);
+  --foreground: #0a2745;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.16 0.06 265);
+  --card-foreground: #0a2745;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.16 0.06 265);
-  --primary: oklch(0.25 0.08 265);
+  --popover-foreground: #0a2745;
+  --primary: #0a2745;
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.42 0.13 22);
+  --secondary: #a3161d;
   --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.96 0.005 260);
-  --muted-foreground: oklch(0.45 0.03 265);
-  --accent: oklch(0.93 0.02 260);
-  --accent-foreground: oklch(0.25 0.08 265);
-  --destructive: oklch(0.42 0.13 22);
+  --muted: #f2f4f7;
+  --muted-foreground: #0a2745b3;
+  --accent: #e7ebf1;
+  --accent-foreground: #0a2745;
+  --destructive: #a3161d;
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9 0.01 260);
-  --input: oklch(0.9 0.01 260);
-  --ring: oklch(0.42 0.13 22);
+  --border: #0a27452e;
+  --input: #0a27452e;
+  --ring: #0a2745;
 }
 
 @layer base {
@@ -96,7 +96,7 @@
   h1, h2, h3, h4, h5 {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -110,8 +110,8 @@
     font-family: var(--font-accent);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    font-size: 0.78rem;
   }
 
   .btn-uppercase {
@@ -133,7 +133,7 @@
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 20px 60px rgba(11, 31, 75, 0.18);
+    box-shadow: 0 20px 60px rgba(10, 39, 69, 0.18);
   }
 
   .grain-overlay {
@@ -167,16 +167,16 @@
       45deg,
       transparent,
       transparent 18px,
-      rgba(11, 31, 75, 0.04) 18px,
-      rgba(11, 31, 75, 0.04) 19px
+      rgba(10, 39, 69, 0.04) 18px,
+      rgba(10, 39, 69, 0.04) 19px
     );
   }
 
   .navy-hero-bg {
     background:
-      radial-gradient(circle at 80% 20%, rgba(139, 26, 43, 0.35), transparent 50%),
-      radial-gradient(circle at 10% 90%, rgba(139, 26, 43, 0.25), transparent 50%),
-      linear-gradient(135deg, oklch(0.25 0.08 265) 0%, oklch(0.18 0.07 265) 60%, oklch(0.22 0.1 30) 100%);
+      radial-gradient(circle at 80% 20%, rgba(163, 22, 29, 0.35), transparent 50%),
+      radial-gradient(circle at 10% 90%, rgba(163, 22, 29, 0.25), transparent 50%),
+      linear-gradient(135deg, #0a2745 0%, #061a30 100%);
   }
 
   .text-balance { text-wrap: balance; }
@@ -256,12 +256,12 @@
   .card-portal {
     background: #ffffff;
     border-radius: 16px;
-    border: 1px solid rgba(11, 31, 75, 0.06);
-    box-shadow: 0 2px 16px rgba(11, 31, 75, 0.07);
+    border: 1px solid rgba(10, 39, 69, 0.06);
+    box-shadow: 0 2px 16px rgba(10, 39, 69, 0.07);
     padding: 1.5rem;
     transition: box-shadow 0.3s ease, transform 0.3s ease;
   }
   .card-portal:hover {
-    box-shadow: 0 8px 28px rgba(11, 31, 75, 0.12);
+    box-shadow: 0 8px 28px rgba(10, 39, 69, 0.12);
   }
 }

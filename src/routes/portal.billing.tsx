@@ -149,8 +149,8 @@ function BillingPage() {
             <DialogTitle className="font-serif text-2xl text-navy">Manual Payment Process</DialogTitle>
             <DialogDescription className="text-navy/70">
               All payments at American Writers Hub are processed manually by your project manager
-              to ensure security and clarity. Please contact Sarah Collins to initiate payment for
-              this invoice. She will guide you through the preferred method.
+              to ensure security and clarity. Please contact {sampleClient.assignedManager || "your project manager"} to initiate payment for
+              this invoice. They will guide you through the preferred method.
             </DialogDescription>
           </DialogHeader>
           <div className="flex justify-end gap-2">

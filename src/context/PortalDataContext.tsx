@@ -1,7 +1,26 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { usePortalAuth } from "@/context/PortalAuthContext";
-import { sampleClient as fallback, type SampleClient } from "@/data/sampleClient";
+import type { SampleClient } from "@/data/sampleClient";
+
+/** Blank client shown until real data loads (never show demo data to a real client). */
+const emptyClient: SampleClient = {
+  name: "",
+  email: "",
+  phone: "",
+  projectId: "",
+  bookTitle: "",
+  genre: "",
+  assignedManager: "",
+  startDate: "",
+  estimatedCompletion: "",
+  avatar: "",
+  stages: [],
+  billing: [],
+  files: [],
+  notifications: [],
+  messages: [],
+} as unknown as SampleClient;
 import { toast } from "sonner";
 
 type PortalFileRow = {
@@ -46,13 +65,26 @@ function bytesToSize(bytes: number) {
 
 export function PortalDataProvider({ children }: { children: ReactNode }) {
   const { userId, projectId } = usePortalAuth();
-  const [client, setClient] = useState<SampleClient>(fallback);
+  const [client, setClient] = useState<SampleClient>(emptyClient);
   const [loading, setLoading] = useState(true);
   const [fileRows, setFileRows] = useState<PortalFileRow[]>([]);
   const [notifRows, setNotifRows] = useState<PortalNotifRow[]>([]);
 
   const loadAll = async () => {
-    if (!userId || !projectId) { setLoading(false); return; }
+    if (!userId) { setClient(emptyClient); setLoading(false); return; }
+    if (!projectId) {
+      // Client account exists but no project is linked yet: show their name only.
+      const { data: profile } = await supabase.from("profiles").select("*").eq("id", userId).maybeSingle();
+      setClient({
+        ...emptyClient,
+        name: profile?.name || "",
+        email: profile?.email || "",
+        phone: profile?.phone || "",
+        avatar: (profile?.name || "").split(" ").map((w: string) => w[0]).join("").slice(0, 2).toUpperCase(),
+      });
+      setLoading(false);
+      return;
+    }
     setLoading(true);
 
     const [{ data: project }, { data: profile }, { data: files }, { data: notifs }] = await Promise.all([
@@ -65,7 +97,7 @@ export function PortalDataProvider({ children }: { children: ReactNode }) {
     setFileRows((files as PortalFileRow[]) || []);
     setNotifRows((notifs as PortalNotifRow[]) || []);
 
-    if (!project) { setLoading(false); return; }
+    if (!project) { setClient({ ...emptyClient, name: profile?.name || "", email: profile?.email || "" }); setLoading(false); return; }
     const p: any = project;
 
     const stages = (p.stages as any[]).map((s, i) => ({

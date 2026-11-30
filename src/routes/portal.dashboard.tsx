@@ -30,7 +30,7 @@ function DashboardPage() {
   const sampleClient = useClient();
   const completed = sampleClient.stages.filter((s) => s.status === "Completed").length;
   const total = sampleClient.stages.length;
-  const progress = Math.round((completed / total) * 100);
+  const progress = total ? Math.round((completed / total) * 100) : 0;
   const nextStage = sampleClient.stages.find((s) => s.status === "In Progress");
   const outstanding = sampleClient.billing
     .filter((b) => b.status !== "Paid")
@@ -51,13 +51,13 @@ function DashboardPage() {
         className="relative overflow-hidden rounded-2xl p-8 lg:p-10"
         style={{
           background:
-            "linear-gradient(135deg, #0B1F4B 0%, #0B1F4B 50%, #8B1A2B 130%)",
+            "linear-gradient(135deg, #0a2745 0%, #0a2745 55%, #a3161d 140%)",
         }}
       >
         <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="font-serif text-4xl font-bold text-white lg:text-5xl">
-              Good morning, James.
+              {(() => { const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; })()}{sampleClient.name ? `, ${sampleClient.name.split(" ")[0]}` : ""}.
             </h2>
             <p className="mt-2 text-base text-white/70">
               Here's your publishing journey at a glance.
@@ -80,12 +80,12 @@ function DashboardPage() {
         <StatCard delay={0.05}>
           <div className="flex items-center gap-4">
             <svg width="100" height="100" viewBox="0 0 100 100" className="-my-1">
-              <circle cx="50" cy="50" r={radius} stroke="rgba(11,31,75,0.1)" strokeWidth="8" fill="none" />
+              <circle cx="50" cy="50" r={radius} stroke="rgba(10,39,69,0.1)" strokeWidth="8" fill="none" />
               <motion.circle
                 cx="50"
                 cy="50"
                 r={radius}
-                stroke="#8B1A2B"
+                stroke="#a3161d"
                 strokeWidth="8"
                 fill="none"
                 strokeLinecap="round"
@@ -95,7 +95,7 @@ function DashboardPage() {
                 transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
                 transform="rotate(-90 50 50)"
               />
-              <text x="50" y="56" textAnchor="middle" className="font-serif" fontSize="22" fontWeight="700" fill="#0B1F4B">
+              <text x="50" y="56" textAnchor="middle" className="font-serif" fontSize="22" fontWeight="700" fill="#0a2745">
                 {progress}%
               </text>
             </svg>

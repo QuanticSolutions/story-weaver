@@ -5,7 +5,8 @@ import { Mail, Phone, MapPin, Globe, Hash, Copy, Send, Check } from "lucide-reac
 import { CRMGate } from "@/components/crm/CRMGate";
 import { useCRM } from "@/context/CRMContext";
 import { useCRMAuth } from "@/context/CRMAuthContext";
-import { crmUsers, type Lead } from "@/data/crmData";
+import type { Lead } from "@/data/crmData";
+import { useStaffUsers } from "@/hooks/use-staff-users";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/crm/leads/$leadId")({
@@ -21,6 +22,7 @@ function LeadDetail() {
   const { leadId } = useParams({ from: "/crm/leads/$leadId" });
   const navigate = useNavigate();
   const { leads, updateLeadStatus, assignLead, addLeadMessage, updateLeadNotes } = useCRM();
+  const { staff } = useStaffUsers();
   const { crmUser } = useCRMAuth();
   const lead = leads.find((l) => l.id === leadId);
   const [draft, setDraft] = useState("");
@@ -119,7 +121,7 @@ function LeadDetail() {
           <h3 className="font-serif text-lg font-bold text-navy">Assigned To</h3>
           <select value={lead.assignedTo || ""} onChange={(e) => { assignLead(lead.id, e.target.value); toast.success("Reassigned"); }} className="mt-2 w-full rounded-md border border-navy/15 px-3 py-2 text-sm">
             <option value="">Unassigned</option>
-            {crmUsers.filter((u) => u.role === "salesperson" || u.role === "project_manager").map((u) => <option key={u.id} value={u.name}>{u.name}</option>)}
+            {staff.filter((u) => u.role === "salesperson" || u.role === "project_manager" || u.role === "admin").map((u) => <option key={u.id} value={u.name}>{u.name}</option>)}
           </select>
         </div>
       </div>

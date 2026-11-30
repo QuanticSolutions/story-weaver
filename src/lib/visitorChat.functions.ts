@@ -35,7 +35,7 @@ async function assertSession(sessionId: string, token: string) {
 }
 
 export const startVisitorChat = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => startSchema.parse(d))
+  .validator((d: unknown) => startSchema.parse(d))
   .handler(async ({ data }) => {
     const db = await admin();
     const { data: session, error } = await db
@@ -61,7 +61,7 @@ export const startVisitorChat = createServerFn({ method: "POST" })
   });
 
 export const getVisitorMessages = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => sessionSchema.parse(d))
+  .validator((d: unknown) => sessionSchema.parse(d))
   .handler(async ({ data }) => {
     const db = await assertSession(data.sessionId, data.token);
     const { data: rows } = await db
@@ -73,7 +73,7 @@ export const getVisitorMessages = createServerFn({ method: "POST" })
   });
 
 export const sendVisitorMessage = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => sendSchema.parse(d))
+  .validator((d: unknown) => sendSchema.parse(d))
   .handler(async ({ data }) => {
     const db = await assertSession(data.sessionId, data.token);
     const { error } = await db

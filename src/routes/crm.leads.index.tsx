@@ -5,7 +5,8 @@ import { DndContext, useDraggable, useDroppable, type DragEndEvent, PointerSenso
 import { MapPin, MessageSquare, Search, Plus, X } from "lucide-react";
 import { CRMGate } from "@/components/crm/CRMGate";
 import { useCRM } from "@/context/CRMContext";
-import { crmUsers, type Lead } from "@/data/crmData";
+import type { Lead } from "@/data/crmData";
+import { useStaffUsers } from "@/hooks/use-staff-users";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/crm/leads/")({
@@ -27,6 +28,7 @@ const COLS: { key: Lead["status"]; label: string; color: string }[] = [
 
 function LeadsPage() {
   const { leads, updateLeadStatus, addLead } = useCRM();
+  const { staff } = useStaffUsers();
   const [search, setSearch] = useState("");
   const [filterStaff, setFilterStaff] = useState("all");
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -60,7 +62,7 @@ function LeadsPage() {
           </div>
           <select value={filterStaff} onChange={(e) => setFilterStaff(e.target.value)} className="rounded-md border border-navy/15 bg-white px-3 py-2 text-sm">
             <option value="all">All Staff</option>
-            {crmUsers.filter((u) => u.role === "salesperson" || u.role === "project_manager").map((u) => (
+            {staff.filter((u) => u.role === "salesperson" || u.role === "project_manager" || u.role === "admin").map((u) => (
               <option key={u.id} value={u.name}>{u.name}</option>
             ))}
           </select>
@@ -138,6 +140,7 @@ function LeadCard({ lead }: { lead: Lead }) {
 }
 
 function NewLeadDrawer({ onClose, onCreate }: { onClose: () => void; onCreate: (l: Lead) => void }) {
+  const { staff } = useStaffUsers();
   const [form, setForm] = useState({ name: "", email: "", phone: "", source: "Website Form", services: [] as string[], notes: "", assignedTo: "" });
   const services = ["Ghostwriting", "Editing", "Cover Design", "Formatting", "Publishing", "Marketing", "Illustrations", "Author Website"];
 
@@ -179,7 +182,7 @@ function NewLeadDrawer({ onClose, onCreate }: { onClose: () => void; onCreate: (
           <textarea placeholder="Notes" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full rounded-md border border-navy/15 px-3 py-2 text-sm" rows={3} />
           <select value={form.assignedTo} onChange={(e) => setForm({ ...form, assignedTo: e.target.value })} className="w-full rounded-md border border-navy/15 px-3 py-2 text-sm">
             <option value="">Unassigned</option>
-            {crmUsers.filter((u) => u.role === "salesperson" || u.role === "project_manager").map((u) => <option key={u.id} value={u.name}>{u.name}</option>)}
+            {staff.filter((u) => u.role === "salesperson" || u.role === "project_manager" || u.role === "admin").map((u) => <option key={u.id} value={u.name}>{u.name}</option>)}
           </select>
           <button type="submit" className="btn-uppercase w-full rounded-md bg-brand-red py-3 text-xs text-white hover:bg-brand-red-dark">Create Lead</button>
         </form>

@@ -5,7 +5,8 @@ import { Hash, Mail, Phone, Copy, Send, ShieldCheck, ShieldAlert, Plus, Eye } fr
 import { CRMGate } from "@/components/crm/CRMGate";
 import { useCRM } from "@/context/CRMContext";
 import { useCRMAuth } from "@/context/CRMAuthContext";
-import { crmUsers, type Stage, type Task, type Invoice } from "@/data/crmData";
+import type { Stage, Task, Invoice } from "@/data/crmData";
+import { useStaffUsers } from "@/hooks/use-staff-users";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { generateSignedDocument, downloadSignedPDF } from "@/utils/documentUtils";
 import { toast } from "sonner";
@@ -30,6 +31,7 @@ const STATUS_COLORS: Record<string, string> = {
 function ProjectDetail() {
   const { projectId } = useParams({ from: "/crm/projects/$projectId" });
   const { projects, updateStageStatus, updateStageNotes, assignStageToProduction, addTask, updateTaskStatus, addInvoice, updateInvoiceStatus, addInternalNote, addProjectMessage } = useCRM();
+  const { staff } = useStaffUsers();
   const { crmUser } = useCRMAuth();
   const project = projects.find((p) => p.id === projectId);
   const [draft, setDraft] = useState("");
@@ -41,7 +43,7 @@ function ProjectDetail() {
   if (!project) return <div className="card-portal">Project not found.</div>;
 
   const completed = project.stages.filter((s) => s.status === "Completed").length;
-  const productionUsers = crmUsers.filter((u) => u.role === "production");
+  const productionUsers = staff.filter((u) => u.role === "production");
 
   return (
     <div className="space-y-6">
@@ -102,7 +104,7 @@ function ProjectDetail() {
         <TabsContent value="stages">
           <div className="card-portal space-y-2">
             {project.stages.map((s) => (
-              <motion.div key={s.name} whileHover={{ backgroundColor: "rgba(11,31,75,0.02)" }} className="rounded-md border border-navy/10 p-3">
+              <motion.div key={s.name} whileHover={{ backgroundColor: "rgba(10,39,69,0.02)" }} className="rounded-md border border-navy/10 p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="font-semibold text-navy">{s.name}</div>
                   <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${STATUS_COLORS[s.status] || "bg-navy/10"}`}>{s.status}</span>
@@ -288,6 +290,7 @@ function DocPreviewModal({ type, project, onClose }: any) {
 }
 
 function NewTaskModal({ onClose, onAdd, projectId, bookTitle }: { onClose: () => void; onAdd: (t: Task) => void; projectId: string; bookTitle: string }) {
+  const { staff } = useStaffUsers();
   const [form, setForm] = useState({ title: "", assignedTo: "", dueDate: "", priority: "Medium" as Task["priority"] });
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
@@ -297,7 +300,7 @@ function NewTaskModal({ onClose, onAdd, projectId, bookTitle }: { onClose: () =>
           <input required placeholder="Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="w-full rounded-md border border-navy/15 px-3 py-2 text-sm" />
           <select required value={form.assignedTo} onChange={(e) => setForm({ ...form, assignedTo: e.target.value })} className="w-full rounded-md border border-navy/15 px-3 py-2 text-sm">
             <option value="">Assign to...</option>
-            {crmUsers.map(u => <option key={u.id} value={u.name}>{u.name}</option>)}
+            {staff.map(u => <option key={u.id} value={u.name}>{u.name}</option>)}
           </select>
           <input required type="date" value={form.dueDate} onChange={(e) => setForm({ ...form, dueDate: e.target.value })} className="w-full rounded-md border border-navy/15 px-3 py-2 text-sm" />
           <select value={form.priority} onChange={(e) => setForm({ ...form, priority: e.target.value as Task["priority"] })} className="w-full rounded-md border border-navy/15 px-3 py-2 text-sm">
