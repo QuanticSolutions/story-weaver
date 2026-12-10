@@ -13,8 +13,8 @@
     "binding": "ASSETS"
   },
   "vars": {
-    "SUPABASE_PROJECT_ID": "tknyrqcsltwjtqgenkjn",
-    "SUPABASE_PUBLISHABLE_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRrbnlycWNzbHR3anRxZ2Vua2puIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgyMTE2MTAsImV4cCI6MjA5Mzc4NzYxMH0.l7FXt24QOCEmlc5N1dDuTv8Hb6Lc7eulCi63BENNBe0",
-    "SUPABASE_URL": "https://tknyrqcsltwjtqgenkjn.supabase.co"
+    "SUPABASE_PROJECT_ID": "myentizmwwrnznehgeeo",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_jAn-BGZGwFNY5WWtRhUOKg_s0rQ177S",
+    "SUPABASE_URL": "https://myentizmwwrnznehgeeo.supabase.co"
   }
 }
